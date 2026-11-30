@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10152f">
+  <title>عُمري — حاسبة العمر الذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0d1229;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--text:#f7f5ff;--muted:#b7bbd4;--pink:#ff75b7;--violet:#9b8cff;--cyan:#69e4e8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:'Cairo',sans-serif;color:var(--text);background:radial-gradient(ellipse at 15% 15%,#34265e 0,transparent 35%),radial-gradient(ellipse at 85% 75%,#123e57 0,transparent 32%),linear-gradient(135deg,#0b1025,#17132f 55%,#101d36);overflow-x:hidden}
+    #particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.2;pointer-events:none;z-index:0;animation:float 12s ease-in-out infinite}.orb.one{width:260px;height:260px;background:#ff65ad;top:12%;right:-90px}.orb.two{width:300px;height:300px;background:#4fcbec;bottom:2%;left:-110px;animation-delay:-5s}
+    @keyframes float{50%{transform:translate(25px,-30px) scale(1.12)}}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}@keyframes glow{50%{box-shadow:0 0 38px #ff75b755,0 0 70px #9b8cff22}}@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}@keyframes pop{0%{transform:scale(.75);opacity:0}75%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+    .wrap{position:relative;z-index:1;width:min(1100px,92%);margin:auto;padding:30px 0 25px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:46px}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:-.5px}.brand-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--violet));box-shadow:0 8px 25px #bd6bca55;font-size:22px}.badge{border:1px solid var(--line);background:#ffffff0a;padding:8px 15px;border-radius:30px;color:#d8d9ed;font-size:12px}
+    .hero{text-align:center;max-width:760px;margin:0 auto 34px;animation:rise .8s both}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #ff91c744;background:#ff75b711;color:#ffc1df;border-radius:30px;font-size:12px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}h1{font-size:clamp(38px,7vw,67px);line-height:1.25;margin:18px 0 12px;font-weight:900;letter-spacing:-2px}h1 span{background:linear-gradient(90deg,#ff9dca,#b7a7ff 55%,#7ce8e8);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;line-height:2;margin:0}
+    .main-card{width:min(790px,100%);margin:auto;padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,#ffffff12,#ffffff06);backdrop-filter:blur(22px);box-shadow:0 25px 90px #0005;animation:rise .9s .12s both}.card-heading{display:flex;align-items:center;gap:12px;margin-bottom:23px}.calendar-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:15px;background:#9b8cff22;font-size:23px}.card-heading h2{font-size:18px;margin:0 0 2px}.card-heading small{color:var(--muted);font-size:12px}
+    .input-row{display:flex;gap:12px;align-items:stretch}.date-field{flex:1;min-width:0}.date-field label{display:block;color:#d9d9eb;font-size:13px;font-weight:700;margin:0 0 9px}.date-field input{width:100%;height:58px;border:1px solid #ffffff22;border-radius:15px;background:#090e22a8;color:white;padding:0 17px;font:700 17px 'Cairo',sans-serif;outline:none;transition:.25s;direction:ltr;text-align:center;letter-spacing:1px}.date-field input::placeholder{color:#737994;font-weight:500}.date-field input:focus{border-color:var(--pink);box-shadow:0 0 0 4px #ff75b71c}
+    .calculate{align-self:end;height:58px;padding:0 27px;border:0;border-radius:15px;color:#20152e;font:900 15px 'Cairo',sans-serif;white-space:nowrap;cursor:pointer;background:linear-gradient(110deg,#ff91c7,#b9a3ff);box-shadow:0 9px 25px #d879bd35;transition:.25s}.calculate:hover{transform:translateY(-3px);box-shadow:0 13px 30px #d879bd55}.calculate:active{transform:scale(.97)}.hint{font-size:11px;color:#9298b7;margin:11px 2px 0}.error{display:none;color:#ff9abf;font-size:12px;margin-top:10px}.error.show{display:block}
+    .result{display:none;margin-top:27px;padding-top:26px;border-top:1px solid var(--line);animation:pop .55s both}.result.show{display:block}.result-title{text-align:center;color:#d9d8ed;font-weight:700;font-size:14px}.age-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 22px}.age-box{position:relative;overflow:hidden;text-align:center;padding:17px 8px 13px;border:1px solid #ffffff18;border-radius:18px;background:linear-gradient(145deg,#ffffff12,#ffffff05)}.age-box:before{content:"";position:absolute;width:70px;height:70px;top:-40px;right:-25px;background:#ff75b7;filter:blur(35px);opacity:.35}.age-num{font-size:clamp(30px,6vw,43px);font-weight:900;line-height:1.4;background:linear-gradient(180deg,#fff,#c9bdff);-webkit-background-clip:text;background-clip:text;color:transparent}.age-label{font-size:12px;color:#bfc2da;font-weight:700}.birthday-line{text-align:center;color:#c9cce0;font-size:13px;line-height:1.9}.birthday-line strong{color:#ffafd4}.cake-wrap{display:flex;align-items:center;justify-content:center;gap:22px;margin:24px auto 4px;flex-wrap:wrap}.cake{width:145px;height:130px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 13px 18px #0005)}.cake-note{max-width:245px;color:#c7c9df;font-size:13px;line-height:2}.cake-note b{display:block;color:#ffb2d7;font-size:17px;margin-bottom:3px}
+    .footer{text-align:center;color:#777f9f;font-size:11px;margin-top:30px}.footer span{color:#ff8cbd}
+    @media(max-width:600px){.wrap{width:91%;padding-top:20px}.topbar{margin-bottom:34px}.badge{font-size:10px;padding:6px 10px}.brand{font-size:18px}.hero{margin-bottom:25px}h1{letter-spacing:-1px}.hero p{font-size:13px}.main-card{border-radius:23px}.input-row{flex-direction:column}.calculate{width:100%;height:55px}.date-field input{height:55px}.age-grid{gap:7px}.age-box{padding:13px 4px 10px;border-radius:14px}.age-label{font-size:11px}.cake-wrap{gap:10px}.cake{width:120px}.cake-note{max-width:190px;font-size:12px}}
+
+    .creator-credit{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:#aeb4d0;font-size:12px;margin-bottom:8px}
+    .creator-name{font-size:13px;font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,#ff9dca,#b7a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .credit-divider{color:#7ce8e8;font-size:12px}
+    .younes-credit{display:inline-flex;align-items:center;gap:5px}
+    .whale-icon{width:34px;height:25px;filter:drop-shadow(0 3px 7px #69e4e855);animation:bob 3.5s ease-in-out infinite}
+    .footer-tagline{color:#777f9f;font-size:11px}
+    .footer-tagline span{color:#ff8cbd}
+    @media(max-width:420px){.creator-credit{gap:7px;font-size:11px}.whale-icon{width:29px;height:22px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas><div class="orb one"></div><div class="orb two"></div>
+  <main class="wrap">
+    <header class="topbar"><div class="brand"><div class="brand-icon">🎂</div><span>عُمري</span></div><div class="badge">✦ لحظاتك تستحق الاحتفال</div></header>
+    <section class="hero">
+      <div class="eyebrow"><i class="dot"></i> اكتشف حكاية عمرك بالأرقام</div>
+      <h1>كل يوم في عمرك<br><span>حكاية تستاهل تتعاش</span></h1>
+      <p>اكتب تاريخ ميلادك، وخلي «عُمري» يحسب لك سنك بالتفصيل<br>ويفكّرك إن كل سنة جديدة سبب للفرحة. 💜</p>
+    </section>
+    <section class="main-card">
+      <div class="card-heading"><div class="calendar-icon">🗓️</div><div><h2>تاريخ ميلادك</h2><small>أدخل اليوم والشهر والسنة كما هو موضح</small></div></div>
+      <form id="ageForm" novalidate>
+        <div class="input-row">
+          <div class="date-field"><label for="birthDate">يوم / شهر / سنة</label><input id="birthDate" type="text" inputmode="numeric" autocomplete="bday" placeholder="16/09/1998" maxlength="10" aria-label="تاريخ الميلاد يوم شهر سنة"></div>
+          <button class="calculate" type="submit">احسب عمري ✨</button>
+        </div>
+        <div class="hint">مثال: 16/09/1998 — اكتب التاريخ بالترتيب ده.</div>
+        <div class="error" id="error" role="alert"></div>
+      </form>
+      <section class="result" id="result" aria-live="polite">
+        <div class="result-title">عمرك لحد النهارده هو…</div>
+        <div class="age-grid">
+          <div class="age-box"><div class="age-num" id="years">0</div><div class="age-label">سنة</div></div>
+          <div class="age-box"><div class="age-num" id="months">0</div><div class="age-label">شهر</div></div>
+          <div class="age-box"><div class="age-num" id="days">0</div><div class="age-label">يوم</div></div>
+        </div>
+        <div class="birthday-line" id="birthdayInfo"></div>
+        <div class="cake-wrap">
+          <svg class="cake" viewBox="0 0 180 160" role="img" aria-label="تورتة عيد ميلاد جميلة">
+            <defs><linearGradient id="icing" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffc2df"/><stop offset="1" stop-color="#e78bc3"/></linearGradient><linearGradient id="base" x1="0" x2="1"><stop stop-color="#a18bff"/><stop offset="1" stop-color="#6b62c8"/></linearGradient></defs>
+            <ellipse cx="90" cy="139" rx="75" ry="12" fill="#05091b" opacity=".35"/>
+            <path d="M27 83 Q90 72 153 83 L147 128 Q90 147 33 128Z" fill="url(#base)"/>
+            <path d="M27 83 Q90 69 153 83 L153 96 Q143 105 133 96 Q120 88 108 99 Q96 109 83 98 Q70 88 58 99 Q42 109 27 96Z" fill="url(#icing)"/>
+            <path d="M33 113 Q45 121 57 113 T81 113 T105 113 T129 113 T147 111" fill="none" stroke="#d9ceff" stroke-width="4" opacity=".8"/>
+            <path d="M56 76V48 M90 72V39 M124 76V48" stroke="#fff0b0" stroke-width="5" stroke-linecap="round"/>
+            <path d="M56 42 Q48 33 56 25 Q64 34 56 42 M90 33 Q82 24 90 16 Q98 25 90 33 M124 42 Q116 33 124 25 Q132 34 124 42" fill="#ffd66e"/>
+            <path d="M56 43 Q53 36 57 31 Q62 37 56 43 M90 34 Q87 27 91 22 Q96 28 90 34 M124 43 Q121 36 125 31 Q130 37 124 43" fill="#fff4bd"/>
+            <circle cx="43" cy="103" r="3" fill="#fff0b0"/><circle cx="73" cy="91" r="3" fill="#fff0b0"/><circle cx="111" cy="100" r="3" fill="#fff0b0"/><circle cx="139" cy="91" r="3" fill="#fff0b0"/>
+            <path d="M20 130 Q90 151 160 130 L160 138 Q90 160 20 138Z" fill="#e9e5ff"/>
+          </svg>
+          <div class="cake-note"><b>كل سنة وأنت طيب! 🎉</b><span id="cakeMessage">نتمنى لك أيام مليانة نجاح وفرحة وذكريات حلوة.</span></div>
+        </div>
+      </section>
+    </section>
+    <footer class="footer">
+      <div class="creator-credit">
+        <span>صُنع بكل حب بواسطة</span>
+        <strong class="creator-name">Shehab</strong>
+        <span class="credit-divider">✦</span>
+        <span class="younes-credit">
+          <svg class="whale-icon" viewBox="0 0 64 44" role="img" aria-label="صورة حوت">
+            <path d="M8 25c2-10 13-16 27-14 8 1 13 5 16 11l8-5-3 11c-4 10-15 13-27 11C16 37 8 33 8 25Z" fill="#79dce8"/>
+            <path d="M10 24c-4-4-7-5-9-4 2 5 4 8 9 9" fill="#9b8cff"/>
+            <path d="M28 35c2 4 7 6 12 5l-4-7" fill="#55b9d0"/>
+            <circle cx="43" cy="22" r="1.8" fill="#17213d"/>
+            <path d="M24 10c-2-5 0-8 3-9 0 4 2 5 5 6" fill="none" stroke="#79dce8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M23 7c-2-3-1-5 1-6" fill="none" stroke="#b7a7ff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 29c7 4 17 5 25 1" fill="none" stroke="#d8fbff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+          </svg>
+          <strong class="creator-name">Younes</strong>
+        </span>
+      </div>
+      <div class="footer-tagline">عُمري، لأن كل لحظة من عمرك مهمة <span>♥</span></div>
+    </footer>
+  </main>
+  <script>
+(() => {
+  "use strict";
+
+  const form = document.getElementById("ageForm");
+  const input = document.getElementById("birthDate");
+  const errorBox = document.getElementById("error");
+  const result = document.getElementById("result");
+
+  if (!form || !input || !errorBox || !result) {
+    console.error("Age calculator: required page elements are missing.");
+    return;
+  }
+
+  // Accept both Arabic-Indic and Western digits; format as DD/MM/YYYY.
+  const toWesternDigits = value => value
+    .replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+    .replace(/[۰-۹]/g, digit => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit));
+
+  input.addEventListener("input", () => {
+    const digits = toWesternDigits(input.value).replace(/\D/g, "").slice(0, 8);
+    let formatted = digits;
+    if (digits.length > 4) {
+      formatted = digits.slice(0, 2) + "/" + digits.slice(2, 4) + "/" + digits.slice(4);
+    } else if (digits.length > 2) {
+      formatted = digits.slice(0, 2) + "/" + digits.slice(2);
+    }
+    input.value = formatted;
+  });
+
+  const daysInMonth = (year, monthOneBased) =>
+    new Date(year, monthOneBased, 0).getDate();
+
+  function parseBirthDate(value) {
+    const normalized = toWesternDigits(value.trim());
+    const match = normalized.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (!match) return null;
+
+    const day = Number(match[1]);
+    const month = Number(match[2]);
+    const year = Number(match[3]);
+
+    // Avoid JavaScript's special handling of years 0–99 in Date constructors.
+    if (year < 1000 || month < 1 || month > 12 || day < 1 || day > 31) return null;
+
+    const date = new Date(0);
+    date.setHours(0, 0, 0, 0);
+    date.setFullYear(year, month - 1, day);
+
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) return null;
+
+    return date;
+  }
+
+  function calculateAge(birth, today) {
+    let years = today.getFullYear() - birth.getFullYear();
+    let months = today.getMonth() - birth.getMonth();
+    let days = today.getDate() - birth.getDate();
+
+    if (days < 0) {
+      months -= 1;
+      const previousMonthDays = new Date(
+        today.getFullYear(), today.getMonth(), 0
+      ).getDate();
+      days += previousMonthDays;
+    }
+
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+
+    return { years, months, days };
+  }
+
+  function getNextBirthday(birth, today) {
+    const month = birth.getMonth();
+    const originalDay = birth.getDate();
+    let year = today.getFullYear();
+
+    const makeDate = targetYear => {
+      // For a Feb 29 birthday in a non-leap year, use Feb 28.
+      const day = Math.min(originalDay, daysInMonth(targetYear, month + 1));
+      return new Date(targetYear, month, day);
+    };
+
+    let date = makeDate(year);
+    if (date < today) {
+      year += 1;
+      date = makeDate(year);
+    }
+
+    const remaining = Math.round((date - today) / 86400000);
+    return { date, remaining };
+  }
+
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.classList.add("show");
+    result.classList.remove("show");
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    errorBox.classList.remove("show");
+    result.classList.remove("show");
+
+    const birth = parseBirthDate(input.value);
+    if (!birth) {
+      showError("من فضلك أدخل تاريخًا صحيحًا بالصيغة يوم/شهر/سنة، مثل 16/09/1998.");
+      input.focus();
+      return;
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (birth > today) {
+      showError("تاريخ الميلاد لا يمكن أن يكون في المستقبل.");
+      input.focus();
+      return;
+    }
+
+    const age = calculateAge(birth, today);
+    const next = getNextBirthday(birth, today);
+
+    document.getElementById("years").textContent = age.years.toLocaleString("ar-EG");
+    document.getElementById("months").textContent = age.months.toLocaleString("ar-EG");
+    document.getElementById("days").textContent = age.days.toLocaleString("ar-EG");
+
+    const birthdayText = next.date.toLocaleDateString("ar-EG", {
+      day: "numeric",
+      month: "long"
+    });
+
+    document.getElementById("birthdayInfo").innerHTML =
+      next.remaining === 0
+        ? '🎈 <strong>عيد ميلاد سعيد! النهارده يومك!</strong>'
+        : `🎁 عيد ميلادك القادم يوم <strong>${birthdayText}</strong> — فاضل <strong>${next.remaining.toLocaleString("ar-EG")} يوم</strong>!`;
+
+    document.getElementById("cakeMessage").textContent =
+      next.remaining === 0
+        ? "النهارده يومك، استمتع بكل لحظة وخليها ذكرى جميلة!"
+        : "كل يوم بيعدّي بيضيف حكاية جديدة لرحلتك.";
+
+    result.classList.add("show");
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  // Animated particle background. The calculator still works if canvas is unavailable.
+  const canvas = document.getElementById("particles");
+  const ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+
+  if (canvas && ctx) {
+    let particles = [];
+    let width = 0;
+    let height = 0;
+    let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    let animationFrame = null;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const count = Math.min(65, Math.max(25, Math.floor(width / 19)));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.5 + 0.4,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.22,
+        alpha: Math.random() * 0.45 + 0.12
+      }));
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(205,190,255,${p.alpha})`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const distance = Math.hypot(p.x - q.x, p.y - q.y);
+          if (distance < 95) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(169,158,255,${0.075 * (1 - distance / 95)})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+
+      animationFrame = window.requestAnimationFrame(drawParticles);
+    }
+
+    resizeCanvas();
+    drawParticles();
+
+    window.addEventListener("resize", () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      resizeCanvas();
+      drawParticles();
+    });
+  }
+})();
+</script>
+</body>
+</html>
